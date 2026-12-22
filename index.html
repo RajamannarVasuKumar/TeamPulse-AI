@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamPulse AI - Live Demo</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#172B4D;background:#fff}
+h1{color:#0052CC;margin:0}.sub{color:#5E6C84;font-size:14px;margin:4px 0 16px}
+button{background:#0052CC;color:#fff;border:none;border-radius:6px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{background:#0065FF}
+.score{background:linear-gradient(135deg,#0052CC,#0065FF);color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+.big{font-size:56px;font-weight:800;line-height:1}
+.card{background:#F4F5F7;border:1px solid #DFE1E6;border-radius:10px;padding:16px;margin:12px 0}
+.card p{font-size:14px;line-height:1.5;margin:6px 0}
+.hint{background:#DEEBFF;padding:12px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>TeamPulse AI</h1>
+<p class="sub">Predict Release Failure Before It Happens - Live Demo</p>
+<button onclick="loadSample()">Load Sample Sprint Data</button>
+<button onclick="rebalance()">Rebalance Workload</button>
+<button onclick="speak()">Play 30s Voice Pulse</button>
+<div id="out">
+<div class="hint">Click Load Sample Sprint Data to see Score instantly. No install needed.</div>
+</div>
+<script>
+function loadSample(){
+document.getElementById('out').innerHTML='<div class="score"><div>TeamPulse Score</div><div class="big">68</div><div>AT_RISK - Release Fail 78% - CRITICAL</div></div><div class="card"><b>Why This Score?</b><p>-24 pts - 4 blockers overdue</p><p>-16 pts - 6 tasks overdue</p><p>+8 pts - 42% tasks completed</p></div><div class="card"><b>Teamwork Graph</b><p>Ravi Kumar holds 33% tasks - Bus Factor Risk</p><p>Top Collaborator - Priya Sharma - 8 shared tasks</p><p>Isolated Silo - Arjun - 0 collaborations</p></div><div class="card"><b>Burnout Detector</b><p>Ravi Kumar at 145% capacity - Overloaded Alert</p></div>';
+}
+function rebalance(){
+loadSample();
+alert('Rebalanced! 1 task moved from Ravi Kumar to Ananya - Jira comment added in Real App');
+}
+function speak(){
+var t='TeamPulse Score 68. AT RISK. Release failure chance 78 percent. 4 blockers overdue. Ravi Kumar is overloaded at 145 percent. Rebalance recommended.';
+try{var u=new SpeechSynthesisUtterance(t);speechSynthesis.speak(u);}catch(e){alert(t);}
+}
+</script>
+</body>
+</html>
