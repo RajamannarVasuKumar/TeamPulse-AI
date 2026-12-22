@@ -1,0 +1,27 @@
+{
+  "name": "teampulse-ai",
+  "version": "1.0.0",
+  "description": "TeamPulse AI - Predict Release Failure Before It Happens | Autonomous Engineering Command Center for Jira + Confluence + Rovo",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "forge deploy",
+    "dev": "forge tunnel",
+    "lint": "eslint src --ext .js,.jsx"
+  },
+  "dependencies": {
+    "@forge/api": "^5.0.0",
+    "@forge/bridge": "^4.1.0",
+    "@forge/resolver": "^1.6.0",
+    "@forge/ui": "^2.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "^11.0.0",
+    "eslint": "^8.57.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
