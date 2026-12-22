@@ -5,9 +5,13 @@ It predicts release failure, detects burnout, maps collaboration bottlenecks, an
 
 ## Live Demo
 
-Live Demo - Open demo/index.html with GitHub Pages - Paste your Pages link here after enabling Pages
-Demo Video - Paste your YouTube link here
-System Design - See SYSTEM_DESIGN.md for full architecture
+**Live Demo - Click Here:** https://rajamannarvasukumar.github.io/TeamPulse-AI/
+
+**Demo Video - Click Here:** https://youtube.com/shorts/PQudkiV4akY?si=RFuFe6WQUIDDPhdB
+
+**GitHub / Installation:** https://github.com/rajamannarvasukumar/TeamPulse-AI
+
+**System Design -** See SYSTEM_DESIGN.md for full architecture
 
 ## How To Test in 60 Seconds
 
@@ -116,7 +120,7 @@ For Judges - No Setup Needed - Use Live Demo Link Above
 
 ## Team
 
-Built by Rajamannar Vasu Kumar 
+Built by Rajamannar Vasu Kumar
 
 ## License
 
