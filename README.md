@@ -28,12 +28,15 @@ Demo Video: https://youtu.be/teampulse-demo
 - Voice Pulse: 30s Executive Summary with Web Speech fallback
 - Auto Confluence Report: Weekly Pulse Report in 1 click
 
-## Architecture - 15 Files
+## Architecture - 18 Files
 
-### Setup - 3 Files
+### Setup - 6 Files
 - manifest.yml - Forge App + Rovo Agent + Permissions
 - package.json - Dependencies + Scripts
 - README.md - Setup + Test Guide
+- LICENSE - MIT License
+- .gitignore - Ignore node_modules
+- .forgeignore - Ignore files for Forge deploy
 
 ### Brain - 6 Files
 - src/index.js - Resolver + API Entry
@@ -53,6 +56,7 @@ Demo Video: https://youtu.be/teampulse-demo
 - src/teamwork-graph.js - Bus Factor + Silo Detection
 - src/voice-pulse.js - Voice Summary
 
+Total = 6 + 6 + 2 + 4 = 18 Files
 
 ## Tech Stack
 
