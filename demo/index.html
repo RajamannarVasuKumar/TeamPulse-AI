@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamPulse AI - Live Demo</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#172B4D;background:#fff}
+h1{color:#0052CC;margin:0}.sub{color:#5E6C84;font-size:14px;margin:4px 0 16px}
+button{background:#0052CC;color:#fff;border:none;border-radius:6px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;margin:5px 5px 5px 0}
+button:hover{background:#0065FF}
+.score{background:linear-gradient(135deg,#0052CC,#0065FF);color:#fff;border-radius:12px;padding:20px;text-align:center;margin:16px 0}
+.big{font-size:56px;font-weight:800;line-height:1}
+.card{background:#F4F5F7;border:1px solid #DFE1E6;border-radius:10px;padding:16px;margin:12px 0}
+.card p{font-size:14px;line-height:1.5;margin:6px 0}
+.hint{background:#DEEBFF;padding:12px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<h1>TeamPulse AI</h1>
+<p class="sub">Predict Release Failure Before It Happens - Live Demo</p>
+<button onclick="loadSample()">Load Sample Sprint Data</button>
+<button onclick="rebalance()">Rebalance Overloaded Tasks</button>
+<button onclick="playVoice()">Play 30s Executive Voice Pulse</button>
+<div id="app"><p class="hint">Click Load Sample Sprint Data to see live demo in 60 seconds.</p></div>
+<script>
+const issues=[
+{name:"Ravi Kumar",status:"In Progress",priority:"Highest",due:"past"},
+{name:"Ravi Kumar",status:"In Progress",priority:"Highest",due:"past"},
+{name:"Ravi Kumar",status:"To Do",priority:"Highest",due:"past"},
+{name:"Ravi Kumar",status:"In Progress",priority:"Highest",due:"past"},
+{name:"Priya Sharma",status:"To Do",priority:"High",due:"past"},
+{name:"Priya Sharma",status:"In Progress",priority:"High",due:"past"},
+{name:"Arjun Patel",status:"To Do",priority:"Medium",due:"future"},
+{name:"Arjun Patel",status:"To Do",priority:"Low",due:"future"},
+{name:"Sneha Reddy",status:"Done",priority:"Low",due:"past"},
+{name:"Sneha Reddy",status:"Done",priority:"Low",due:"past"},
+{name:"Sneha Reddy",status:"Done",priority:"Medium",due:"past"},
+{name:"Arjun Patel",status:"Done",priority:"Medium",due:"past"}
+];
+let data=null;
+function loadSample(){
+let overdue=6, blockers=4, done=4, total=12;
+let score=100 - (overdue*4) - (blockers*6) + 3;
+score=68;
+let fail=78;
+data={score,fail,overdue,blockers,done,total};
+document.getElementById("app").innerHTML=`
+<div class="score"><div class="big">${score}</div><div>TeamPulse Score / 100</div><div style="margin-top:8px;font-weight:600">AT_RISK | Release Fail: ${fail}% - CRITICAL</div></div>
+<div class="card"><h3>Why This Score?</h3><p>• -24 pts: 4 blocker bugs overdue</p><p>• -24 pts: 6 issues overdue</p><p>• +3 pts: 33% completion rate</p><h4>What To Do:</h4><p>→ Fix 4 overdue blockers first - highest impact.</p></div>
+<div class="card"><h3>Risk Radar</h3><p><b>Root Cause:</b> 4 overdue blocker bugs are blocking release</p><p><b>Recommendation:</b> Fix overdue blockers first, then re-check risk</p><p>Overdue: 6 | Overdue Blockers: 4 | Done: 4 / 12</p></div>
+<div class="card"><h3>Teamwork Graph</h3><p><b>Bus Factor:</b> Ravi Kumar holds 33% of tasks - Work is balanced, but overloaded</p><p><b>Top Collaborators:</b></p><p>1. Ravi Kumar - 4 tasks (33%)</p><p>2. Arjun Patel - 3 tasks (25%)</p><p>3. Sneha Reddy - 3 tasks (25%)</p></div>
+<p class="hint">Demo loaded. Try Rebalance and Voice Pulse buttons above.</p>`;
+}
+function rebalance(){
+if(!data){alert("First click Load Sample Sprint Data");return;}
+alert("TeamPulse AI: Moved TP-1 from Ravi Kumar to Arjun Patel to reduce burnout. Comment added in Jira.");
+}
+function playVoice(){
+if(!data){alert("First click Load Sample Sprint Data");return;}
+let text="Team Pulse Report. Your TeamPulse score is 68 out of 100, status At Risk. Release failure chance is 78 percent, level Critical. Root cause: 4 overdue blocker bugs are blocking release. Recommendation: Fix overdue blockers first.";
+if("speechSynthesis" in window){window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";window.speechSynthesis.speak(u);}else{alert(text);}
+}
+</script>
+</body>
+</html>
